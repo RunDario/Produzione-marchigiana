@@ -1,0 +1,788 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Produzione Cartiera Marchigiana – by Dario Padovan</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: una colonna da telefono. Prima foto e parametri, poi il risultato grande, poi orari per cliente, combinazioni in taglierina, dati modificabili e storico. */
+:root{
+  --bg:#f1f4f6; --surface:#ffffff; --ink:#14202a; --muted:#566673; --line:#d3dbe1;
+  --accent:#0a5f7a; --accent-ink:#ffffff; --accent-soft:#dbebf0;
+  --warn:#8f5200; --warn-soft:#fbebcd; --ok:#1a6b3a;
+  --f-display:"Space Grotesk","Helvetica Neue",Arial,sans-serif;
+  --f-body:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e151b; --surface:#16212a; --ink:#e7edf2; --muted:#93a4b1; --line:#2a3a46;
+    --accent:#5cc3df; --accent-ink:#06222b; --accent-soft:#12323d;
+    --warn:#f0b34d; --warn-soft:#3a2b0f; --ok:#62c98a; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e151b; --surface:#16212a; --ink:#e7edf2; --muted:#93a4b1; --line:#2a3a46;
+  --accent:#5cc3df; --accent-ink:#06222b; --accent-soft:#12323d;
+  --warn:#f0b34d; --warn-soft:#3a2b0f; --ok:#62c98a; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  background:var(--bg); color:var(--ink); font-family:var(--f-body); font-size:15px; line-height:1.45;
+  padding-left:max(16px,env(safe-area-inset-left,0px)); padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:18px 56px;
+}
+.wrap{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:26px}
+h1{font-family:var(--f-display);font-size:26px;line-height:1.1;margin:0;letter-spacing:-.01em;text-wrap:balance}
+h2{font-family:var(--f-display);font-size:12px;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);margin:0 0 10px;font-weight:700}
+.sub{color:var(--muted);margin:4px 0 0}
+section{min-width:0}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--surface);font-weight:600}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.small{min-height:36px;padding:0 12px;font-size:14px}
+.btn[disabled]{opacity:.5;cursor:default}
+.btn:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,tr[data-pick]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.note{font-size:13px;color:var(--muted);margin:8px 0 0}
+.warn{background:var(--warn-soft);color:var(--warn);border-radius:8px;padding:10px 12px;font-size:14px;margin:10px 0 0}
+.warn ul{margin:0;padding-left:18px}
+.thumb{margin-top:12px}
+.thumb img{display:block;width:100%;max-height:150px;object-fit:cover;object-position:top;border-radius:8px;border:1px solid var(--line);cursor:zoom-in}
+.thumb.open img{max-height:none;object-fit:contain;cursor:zoom-out}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.field{display:flex;flex-direction:column;gap:4px;min-width:0}
+.field label{font-size:12px;color:var(--muted);font-weight:600}
+.field.wide{grid-column:1/-1}
+input[type=text],input[type=password],input[type=time],select{width:100%;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:16px;font-family:var(--f-mono);font-weight:500}
+select{font-family:var(--f-body);font-weight:500}
+.hero{background:var(--accent);color:var(--accent-ink);border-radius:12px;padding:18px 16px}
+.hero .lbl{font-size:13px;font-weight:600;opacity:.9}
+.hero .big{font-family:var(--f-mono);font-size:46px;line-height:1.1;font-weight:600;margin:4px 0 2px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.hero .big small{font-family:var(--f-body);font-size:14px;font-weight:600}
+.hero .sub2{font-size:14px;opacity:.92}
+.meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px;padding-top:12px;border-top:1px solid color-mix(in srgb,var(--accent-ink) 30%,transparent)}
+.meta b{display:block;font-family:var(--f-mono);font-size:15px}
+.meta span{font-size:12px;opacity:.85}
+.empty{color:var(--muted);margin:0}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700;background:var(--bg)}
+tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+tr[data-pick]{cursor:pointer}
+tr.sel td{background:var(--accent-soft)}
+td.fine{font-family:var(--f-mono);font-weight:600}
+.dim{color:var(--muted)}
+.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.seg{padding:10px 0;border-bottom:1px solid var(--line)}
+.seg .top{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.seg .n{font-family:var(--f-display);font-weight:700;min-width:24px}
+.seg .t{font-family:var(--f-mono);font-weight:600}
+.seg .d{color:var(--muted);font-size:13px;margin-left:auto}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{font-size:12.5px;border:1px solid var(--line);border-radius:6px;padding:2px 8px;background:var(--surface)}
+.chip.main{background:var(--accent-soft);border-color:transparent;font-weight:600}
+.chg{font-size:12px;color:var(--muted);padding:5px 0 5px 34px;border-bottom:1px dashed var(--line)}
+.edit td{padding:4px 6px}
+.edit input[type=text]{min-height:38px;padding:0 8px;font-size:15px}
+.edit .c-cli{min-width:130px}.edit .c-n{width:72px}.edit .c-q{width:68px}.edit .c-l{min-width:150px}
+.edit input[type=checkbox]{width:22px;height:22px;accent-color:var(--accent)}
+.x{border:0;background:transparent;color:var(--muted);font-size:18px;min-width:36px;min-height:36px}
+.hist{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.hist .tt{flex:1;min-width:0}
+.hist .tt b{display:block;overflow-wrap:anywhere}
+.hist .tt span{font-size:13px;color:var(--muted)}
+input.vin{width:84px;min-height:38px;padding:0 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:16px;font-family:var(--f-mono);font-weight:500}
+.tag{display:block;font-size:12px;color:var(--warn)}
+input[readonly]{color:var(--muted)}
+textarea#incolla{width:100%;min-height:120px;font-family:var(--f-mono);font-size:13px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px}
+textarea#copiaTxt{width:100%;min-height:120px;margin-top:10px;font-family:var(--f-mono);font-size:13px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px}
+@media (max-width:420px){.hero .big{font-size:40px}}
+@media (prefers-reduced-motion:no-preference){.btn{transition:background-color .15s}}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Produzione Cartiera Marchigiana</h1>
+    <p class="sub">by Dario Padovan · Ora di fine produzione dal foglio “Cartone da produrre”.</p>
+  </header>
+
+  <section>
+    <h2>Foglio di produzione</h2>
+    <div class="panel">
+      <div class="row">
+        <label class="btn primary" id="fotoBtn" for="foto" aria-disabled="true">Leggi foto del foglio</label>
+        <input id="foto" type="file" accept="image/*" hidden>
+        <button class="btn" id="stopBtn" type="button" hidden>Ferma</button>
+      </div>
+      <p class="note" id="fotoStato">Verifico la lettura foto…</p>
+      <div class="field" style="margin-top:14px">
+        <label for="gKey">Chiave API Gemini (resta solo su questo dispositivo)</label>
+        <input id="gKey" type="password" autocomplete="off" placeholder="Incolla qui la chiave di Google AI Studio">
+      </div>
+      <div class="row" style="margin-top:10px">
+        <button class="btn" id="gKeySave" type="button">Salva chiave</button>
+        <button class="btn" id="gKeyDel" type="button">Rimuovi chiave</button>
+      </div>
+      <div class="field" style="margin-top:14px">
+        <label for="incolla">Oppure incolla qui i dati copiati dal file</label>
+        <textarea id="incolla" rows="6" placeholder="Copia tutto il foglio (da Excel, PDF, mail o file di testo) e incollalo qui: clienti, formati, quintali e legame di macchina."></textarea>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <button class="btn primary" id="incollaBtn" type="button" disabled>Leggi dati incollati</button>
+        <button class="btn" id="incollaPaste" type="button">Incolla dagli appunti</button>
+        <button class="btn" id="incollaClear" type="button">Pulisci</button>
+      </div>
+      <div class="thumb" id="thumb" hidden><img id="thumbImg" alt="Foto del foglio"></div>
+      <div id="avvisiFoto"></div>
+      <p class="note" id="esempioNota">I dati sotto sono il foglio della tua foto del 18/11 (le prime 8 righe barrate sono già prodotte). Con una nuova foto vengono sostituiti.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Parametri</h2>
+    <div class="panel">
+      <div class="grid">
+        <div class="field"><label for="pV">Velocità iniziale (m/min)</label><input id="pV" type="text" inputmode="decimal" value="57"></div>
+        <div class="field"><label for="pGini">Grammatura iniziale (dal foglio)</label><input id="pGini" type="text" value="" readonly></div>
+        <div class="field"><label for="pVmax">Velocità massima (m/min)</label><input id="pVmax" type="text" inputmode="decimal" value="67"></div>
+        <div class="field"><label for="pGlim">Velocità massima fino a (g/m²)</label><input id="pGlim" type="text" inputmode="decimal" value="750"></div>
+        <div class="field"><label for="pStart">Ora di inizio</label><input id="pStart" type="time" value="08:00"></div>
+        <div class="field"><label for="pCambio">Minuti per cambio formato</label><input id="pCambio" type="text" inputmode="decimal" value="2"></div>
+        <div class="field wide"><label for="pTarget">Calcola fino a</label><select id="pTarget"><option value="all">Tutto il foglio</option></select></div>
+      </div>
+      <p class="note" id="prodNota"></p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Risultato</h2>
+    <div id="risultato"></div>
+    <div id="avvisiCalc"></div>
+  </section>
+
+  <section id="secGr">
+    <h2>Velocità per grammatura</h2>
+    <div class="tablewrap"><table><thead><tr><th>g/m²</th><th>Velocità m/min</th><th class="num">q/ora</th><th class="num">Fine</th></tr></thead><tbody id="grBody"></tbody></table></div>
+    <p class="note">La prima è la tua velocità. Fino alla grammatura massima si usa la velocità massima, finché la grammatura prima è alla massima. Se la grammatura prima è sotto la massima, o si supera la grammatura massima, si scala in proporzione alla grammatura precedente, arrotondata per difetto. Cambia una casella e le grammature dopo si ricalcolano da quella; quelle prima restano come sono. Svuota la casella per tornare al calcolo automatico. I q/ora sono per la tavola media delle combinazioni di quella grammatura.</p>
+  </section>
+
+  <section>
+    <h2>Orari di fine per cliente</h2>
+    <div class="tablewrap"><table><thead><tr><th>Cliente</th><th>Formato</th><th class="num">q</th><th class="num">Fine</th></tr></thead><tbody id="cliBody"></tbody></table></div>
+    <p class="note">Tocca un cliente per vedere solo il suo orario.</p>
+  </section>
+
+  <section>
+    <h2>Combinazioni in taglierina</h2>
+    <ul class="list" id="segList"></ul>
+  </section>
+
+  <section>
+    <h2>Dati del foglio</h2>
+    <div class="tablewrap"><table class="edit">
+      <thead><tr><th>Fatto</th><th>Cliente</th><th>g/m²</th><th>1° lato</th><th>Fibra</th><th>q</th><th>Legame (larghezze)</th><th class="num">Tavola</th><th></th></tr></thead>
+      <tbody id="editBody"></tbody>
+    </table></div>
+    <div class="row" style="margin-top:10px">
+      <button class="btn small" id="addRow" type="button">Aggiungi riga</button>
+      <button class="btn small" id="clearAll" type="button">Svuota foglio</button>
+    </div>
+    <p class="note">Legame: scrivi le larghezze come sul foglio, separate da spazio (es. 141,5 77). La riga senza legame è un formato di riempimento che si consuma negli abbinamenti delle altre. “Tavola” è la somma delle larghezze: confrontala con la colonna “Macchina a metri”. Se il legame ha entrambi i lati dello stesso formato (es. 97 119) o il doppio di un lato (es. 42,2 42,2 84,4), sono tutte corsie dello stesso cliente.</p>
+  </section>
+
+  <section>
+    <h2>Salva e condividi</h2>
+    <div class="panel">
+      <div class="field"><label for="nome">Nome (facoltativo)</label><input id="nome" type="text" placeholder="Turno notte, cartone bianco"></div>
+      <div class="row" style="margin-top:10px">
+        <button class="btn primary" id="saveBtn" type="button">Salva produzione</button>
+        <button class="btn" id="copyBtn" type="button">Copia riepilogo</button>
+      </div>
+      <textarea id="copiaTxt" readonly hidden></textarea>
+      <p class="note" id="saveStato"></p>
+    </div>
+    <h2 style="margin-top:20px">Storico</h2>
+    <div id="storico"></div>
+  </section>
+</div>
+
+<script>
+/*ENGINE-START*/
+const N = v => { const x = parseFloat(String(v == null ? '' : v).trim().replace(',', '.')); return Number.isFinite(x) ? x : 0; };
+const parseLanes = s => String(s || '').split(/[\s+\/;|]+/).map(N).filter(x => x > 0);
+const fmt = (x, d = 1) => Number(x).toLocaleString('it-IT', { minimumFractionDigits: 0, maximumFractionDigits: d });
+
+// Velocità per grammatura, nell'ordine in cui compaiono nel foglio.
+// La prima è quella inserita. Fino a p.glim vale la massima, oltre si scala in proporzione
+// alla grammatura precedente (arrotondata per difetto). p.over[g] è una velocità scelta a mano.
+function velocita(rows, p) {
+  const gs = [];
+  rows.forEach(r => { if (r.done || N(r.q) <= 0) return; const g = N(r.g) || p.g; if (g > 0 && !gs.includes(g)) gs.push(g); });
+  const out = [];
+  gs.forEach((g, k) => {
+    let v, auto = true;
+    if (k === 0) { v = p.v; auto = false; }
+    else if (p.over && p.over[g] > 0) { v = p.over[g]; auto = false; }
+    else {
+      const pr = out[k - 1];
+      if (g <= p.glim && pr.v >= p.vmax) v = p.vmax;
+      else v = Math.min(p.vmax, Math.floor((pr.v * pr.g) / g));
+    }
+    out.push({ g, v, auto });
+  });
+  return out;
+}
+
+// q/h per cm di larghezza = v * g * 60 / 100 / 100000
+function calcola(rows, p) {
+  const EPS = 1e-6;
+  const R = rows.map((r, i) => ({
+    i, name: String(r.cliente || '').trim() || ('riga ' + (i + 1)),
+    l1: N(r.l1), lf: N(r.lf), g: N(r.g) || p.g, q: N(r.q), done: !!r.done, lanes: parseLanes(r.lanes)
+  }));
+  const vel = velocita(rows, p);
+  const vOf = g => { const e = vel.find(x => x.g === g); return e ? e.v : p.v; };
+  const out = { R, segs: [], warns: [], finish: R.map(() => null), finishSeg: R.map(() => null), total: 0, cambi: 0, vel, groups: [] };
+  if (!(p.v > 0) || !vel.length || vel.some(e => !(e.v > 0))) { out.warns.push('Inserisci la velocità e almeno una riga con grammatura e quintali.'); return out; }
+  const rem = R.map(r => (r.done ? 0 : r.q));
+  const lastW = R.map(() => 0), lastEnd = R.map(() => 0), lastSeg = R.map(() => null);
+  const cambioH = Math.max(0, p.cambio) / 60;
+  const tol = i => Math.max(3, 0.1 * R[i].q);
+  const seen = new Set();
+  const near = (a, b) => Math.abs(a - b) < 0.06;
+  const fits = (x, w) => (x.l1 > 0 && near(x.l1, w)) || (x.lf > 0 && near(x.lf, w));
+  let t = 0;
+  for (const m of R) {
+    if (m.done || !m.lanes.length || rem[m.i] <= EPS) continue;
+    const lbl = m.name + ' ' + fmt(m.l1) + '×' + fmt(m.lf);
+    // Larghezza propria: la prima del legame se è uno dei due lati del formato (1° lato o lato fibra), altrimenti la prima che coincide.
+    let own = fits(m, m.lanes[0]) ? m.lanes[0] : m.lanes.find(w => fits(m, w));
+    if (own === undefined) {
+      own = m.lanes[0];
+      out.warns.push(lbl + ': nessuna larghezza del legame coincide con i suoi lati, uso la prima.');
+    }
+    // Gli altri formati stanno nelle righe sotto: prima il più vicino che coincide sul 1° lato, poi sul lato fibra.
+    const cand = R.filter(x => x.i !== m.i && !x.done && rem[x.i] > EPS);
+    const pick = w => {
+      const a1 = cand.filter(x => x.l1 > 0 && near(x.l1, w)), b1 = cand.filter(x => x.lf > 0 && near(x.lf, w));
+      return a1.find(x => x.i > m.i) || b1.find(x => x.i > m.i) || a1[a1.length - 1] || b1[b1.length - 1] || null;
+    };
+    // Ogni corsia del legame è sempre di un cliente. Ordine: larghezza propria; poi un altro formato ancora da produrre;
+    // poi lo stesso formato dell'altro lato (uno a fibra, l'altro contro fibra: es. 97 119); poi il doppio di un lato
+    // (formato troppo corto per il controfibra, raddoppiato sulla lunghezza: es. 42,2 42,2 84,4).
+    const lanes = m.lanes.map(w => {
+      if (near(w, own)) return { w, f: m.i, main: true };
+      const x = pick(w);
+      if (x) return { w, f: x.i, main: false };
+      if (fits(m, w)) return { w, f: m.i, main: true, tag: 'controfibra' };
+      if ((m.l1 > 0 && near(w, 2 * m.l1)) || (m.lf > 0 && near(w, 2 * m.lf))) return { w, f: m.i, main: true, tag: 'doppio' };
+      const k = m.i + ':' + w;
+      if (!seen.has(k)) { seen.add(k); out.warns.push(lbl + ': la larghezza ' + fmt(w) + ' non ha un formato ancora da produrre.'); }
+      return { w, f: -1, main: false };
+    });
+    const W = {};
+    lanes.forEach(l => { if (l.f >= 0) W[l.f] = (W[l.f] || 0) + l.w; });
+    const r1 = vOf(m.g) * m.g * 6e-6;
+    const dur = rem[m.i] / (W[m.i] * r1);
+    if (out.segs.length) t += cambioH;
+    const t0 = t, idx = out.segs.length;
+    for (const k in W) {
+      const f = +k;
+      lastW[f] = W[f]; lastEnd[f] = t0 + dur; lastSeg[f] = idx;
+      if (f === m.i) continue;
+      const rate = W[f] * r1, need = rate * dur;
+      if (need >= rem[f] - EPS) {
+        const excess = need - rem[f];
+        if (excess > tol(f)) out.warns.push(R[f].name + ' ' + fmt(R[f].l1) + '×' + fmt(R[f].lf) + ' finisce prima: nella combinazione ' + (idx + 1) + ' servirebbero ' + fmt(excess) + ' q in più.');
+        out.finish[f] = t0 + rem[f] / rate; out.finishSeg[f] = idx; rem[f] = 0;
+      } else rem[f] -= need;
+    }
+    out.finish[m.i] = t0 + dur; out.finishSeg[m.i] = idx; rem[m.i] = 0;
+    const width = lanes.reduce((a, l) => a + l.w, 0);
+    out.segs.push({ n: idx + 1, main: m.i, lanes, t0, t1: t0 + dur, dur, width, g: m.g, v: vOf(m.g), rate: width * r1 });
+    t = t0 + dur;
+  }
+  R.forEach(x => {
+    if (x.done || rem[x.i] <= EPS) return;
+    if (rem[x.i] <= tol(x.i) && lastSeg[x.i] !== null) { out.finish[x.i] = lastEnd[x.i]; out.finishSeg[x.i] = lastSeg[x.i]; rem[x.i] = 0; return; }
+    if (lastW[x.i] > 0) {
+      t += cambioH;
+      const r1x = vOf(x.g) * x.g * 6e-6;
+      const d = rem[x.i] / (lastW[x.i] * r1x);
+      out.warns.push(x.name + ' ' + fmt(x.l1) + '×' + fmt(x.lf) + ': restano ' + fmt(rem[x.i]) + ' q senza abbinamento, aggiunti in coda con la stessa larghezza.');
+      out.segs.push({ n: out.segs.length + 1, main: x.i, lanes: [{ w: lastW[x.i], f: x.i, main: true }], t0: t, t1: t + d, dur: d, width: lastW[x.i], g: x.g, v: vOf(x.g), rate: lastW[x.i] * r1x, residuo: true });
+      out.finish[x.i] = t + d; out.finishSeg[x.i] = out.segs.length - 1; t += d; rem[x.i] = 0;
+    } else if (x.q > 0) {
+      out.warns.push(x.name + ' ' + fmt(x.l1) + '×' + fmt(x.lf) + ': ' + fmt(rem[x.i]) + ' q non sono coperti da nessuna combinazione.');
+    }
+  });
+  out.total = out.segs.length ? t : 0;
+  out.cambi = Math.max(0, out.segs.length - 1);
+  out.groups = vel.map(e => {
+    const rs = R.filter(x => !x.done && x.q > 0 && x.g === e.g);
+    const fins = rs.map(x => out.finish[x.i]).filter(f => f !== null);
+    const ss = out.segs.filter(s => s.g === e.g);
+    const avgW = ss.length ? ss.reduce((a, s) => a + s.width, 0) / ss.length : 0;
+    return { g: e.g, v: e.v, auto: e.auto, q: rs.reduce((a, x) => a + x.q, 0), fine: fins.length ? Math.max(...fins) : null, qh: avgW * e.v * e.g * 6e-6 };
+  });
+  return out;
+}
+/*ENGINE-END*/
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const pad = n => String(n).padStart(2, '0');
+const hm = h => { const m = Math.round(h * 60), hh = Math.floor(m / 60); return hh ? hh + ' h ' + pad(m % 60) + ' min' : (m % 60) + ' min'; };
+const numIn = v => (v === '' || v == null) ? '' : String(v).replace('.', ',');
+
+let nid = 1;
+const R0 = (cliente, g, l1, lf, q, lanes, done) => ({ id: nid++, cliente, g, l1, lf, q, lanes, done: !!done });
+const state = {
+  rows: [
+    R0('GIUSE', 900, '141,5', '91', 58, '141,5 77', 1), R0('GPACK', 900, '71', '96', 50, '71 77 77', 1),
+    R0('RAFFAELE', 900, '73', '86', 30, '73 77 77', 1), R0('PIEVE', 900, '60,5', '65,5', 20, '60,5 77 77', 1),
+    R0('SAN MAURIZIO', 900, '77', '111', 252, '', 1), R0('SAN MAURIZIO', 900, '76', '85', 30, '76 72 72', 1),
+    R0('GPACK', 900, '76', '105', 30, '76 72 72', 1), R0('SAN MAURIZIO', 900, '72', '102', 200, '72 72 72', 1),
+    R0('SIMA', 900, '96,5', '90,5', 20, '96,5 59 59'), R0('SAN GIORGIO', 900, '59', '69', 30, '59 59 100'),
+    R0('SIMA', 900, '100', '79,5', 30, '100 61 61'), R0('GIUSE', 900, '61', '78', 60, '61 61 91,5'),
+    R0('PIEVE', 900, '63', '90', 52, '63 63 91,5'), R0('SABATINI', 900, '67,1', '90', 26, '67,1 67,1 91,5'),
+    R0('GIUSE', 900, '91,5', '105,5', 93, '91,5 67,5 67,5'), R0('BIONDI', 900, '67,5', '93,5', 25, ''),
+    R0('GIUSE', 900, '131', '85,5', 39, '131 87'), R0('SAN MAURIZIO', 900, '87', '115', 260, '87 87 47'),
+    R0('CLEMENTONI', 900, '87,5', '116', 37, '87,5 87,5 47'), R0('CADICA', 900, '47', '77', 72, ''),
+    R0('SABATINI', 900, '53', '94', 20, '53 82 82'), R0('BGS', 900, '55', '82', 30, '55 82 82'),
+    R0('SAN MAURIZIO', 900, '82', '129', 150, '')
+  ],
+  p: { v: 57, g: 900, vmax: 67, glim: 750, over: {}, cambio: 2, target: 'all' },
+  startMin: 8 * 60
+};
+(function initStart() { const d = new Date(); const m = Math.ceil((d.getHours() * 60 + d.getMinutes()) / 5) * 5; state.startMin = m % 1440; $('#pStart').value = pad(Math.floor(state.startMin / 60)) + ':' + pad(state.startMin % 60); })();
+
+const clock = h => { const tot = state.startMin + Math.round(h * 60); const day = Math.floor(tot / 1440); const m = ((tot % 1440) + 1440) % 1440; return { t: pad(Math.floor(m / 60)) + ':' + pad(m % 60), day }; };
+const clockStr = h => { const c = clock(h); return c.t + (c.day === 1 ? ' · domani' : c.day > 1 ? ' · +' + c.day + ' giorni' : ''); };
+const clockHtml = h => { const c = clock(h); return c.t + (c.day ? '<br><span class="dim">' + (c.day === 1 ? 'domani' : '+' + c.day + ' giorni') + '</span>' : ''); };
+const fmtFormato = r => fmt(r.l1) + '×' + fmt(r.lf);
+
+let calc = null;
+
+let typing = false;
+function recompute() {
+  const first = state.rows.find(r => !r.done && N(r.q) > 0 && N(r.g) > 0);
+  if (first) state.p.g = N(first.g);
+  $('#pGini').value = first ? fmt(state.p.g) + ' g/m²' : '';
+  calc = calcola(state.rows, state.p);
+  renderTargetOptions();
+  renderResult(); renderGroups(); renderClients(); renderSegs(); renderWarns();
+  const s0 = calc.segs[0];
+  $('#prodNota').textContent = s0 ? 'Prima combinazione: ' + fmt(s0.g) + ' g a ' + fmt(s0.v, 0) + ' m/min, tavola ' + fmt(s0.width) + ' cm, circa ' + fmt(s0.rate) + ' q/ora.' : '';
+}
+
+function renderTargetOptions() {
+  const sel = $('#pTarget');
+  const opts = ['<option value="all">Tutto il foglio</option>'];
+  state.rows.forEach(r => {
+    if (r.done || N(r.q) <= 0) return;
+    opts.push('<option value="' + r.id + '">' + esc((r.cliente || 'riga') + ' ' + fmt(N(r.l1)) + '×' + fmt(N(r.lf)) + ' · ' + fmt(N(r.q)) + ' q') + '</option>');
+  });
+  const html = opts.join('');
+  if (sel.dataset.sig !== html) { sel.innerHTML = html; sel.dataset.sig = html; }
+  if (!state.rows.some(r => String(r.id) === String(state.p.target) && !r.done)) state.p.target = 'all';
+  sel.value = String(state.p.target);
+}
+
+function renderResult() {
+  const el = $('#risultato');
+  if (!calc.segs.length) { el.innerHTML = '<div class="panel"><p class="empty">Niente da calcolare. Controlla velocità, grammatura e le righe non barrate del foglio.</p></div>'; return; }
+  const tgt = state.p.target;
+  const ti = tgt === 'all' ? -1 : state.rows.findIndex(r => String(r.id) === String(tgt));
+  const q = calc.R.filter(r => !r.done).reduce((a, r) => a + r.q, 0);
+  let lbl, h, k, sub = '';
+  if (ti >= 0 && calc.finish[ti] !== null) {
+    const r = calc.R[ti];
+    lbl = r.name + ' ' + fmtFormato(r) + ' finisce alle';
+    h = calc.finish[ti]; k = calc.finishSeg[ti];
+    sub = 'Dopo ' + hm(h) + ' dall\'inizio. Il foglio intero finisce alle ' + clockStr(calc.total) + '.';
+  } else {
+    lbl = 'Tutto il foglio finisce alle'; h = calc.total; k = calc.cambi;
+    sub = 'Inizio ' + clockStr(0) + ' a ' + fmt(state.p.v) + ' m/min.';
+  }
+  const c = clock(h);
+  el.innerHTML = '<div class="hero"><div class="lbl">' + esc(lbl) + '</div>' +
+    '<div class="big">' + c.t + (c.day ? '<small>' + (c.day === 1 ? 'domani' : '+' + c.day + ' giorni') + '</small>' : '') + '</div>' +
+    '<div class="sub2">' + esc(sub) + '</div>' +
+    '<div class="meta"><div><b>' + hm(h) + '</b><span>durata</span></div>' +
+    '<div><b>' + k + ' × ' + fmt(state.p.cambio) + ' min</b><span>cambi (' + fmt(k * state.p.cambio) + ' min)</span></div>' +
+    '<div><b>' + fmt(q) + ' q</b><span>da produrre</span></div></div></div>';
+}
+
+function renderGroups() {
+  const body = $('#grBody'), gs = calc.groups;
+  const sig = gs.map(g => g.g).join('|');
+  if (body.dataset.sig !== sig) {
+    body.dataset.sig = sig;
+    body.innerHTML = gs.length ? gs.map((g, k) =>
+      '<tr data-g="' + g.g + '"><td>' + fmt(g.g) + ' g<br><span class="dim" data-q></span></td>' +
+      '<td><input class="vin" type="text" inputmode="decimal" data-g="' + g.g + '" data-k="' + k + '" aria-label="Velocità a ' + fmt(g.g) + ' grammi"><span class="tag" data-tag></span></td>' +
+      '<td class="num" data-qh></td><td class="fine" data-fine></td></tr>').join('')
+      : '<tr><td colspan="4" class="dim">Nessuna grammatura da produrre.</td></tr>';
+  }
+  gs.forEach(g => {
+    const tr = body.querySelector('tr[data-g="' + g.g + '"]'); if (!tr) return;
+    const inp = tr.querySelector('input');
+    if (!(typing && document.activeElement === inp)) inp.value = numIn(g.v);
+    tr.querySelector('[data-q]').textContent = fmt(g.q) + ' q';
+    tr.querySelector('[data-tag]').textContent = g.auto ? '' : (inp.dataset.k === '0' ? '' : ' manuale');
+    tr.querySelector('[data-qh]').textContent = g.qh ? fmt(g.qh) : '—';
+    tr.querySelector('[data-fine]').innerHTML = g.fine === null ? '—' : clockHtml(g.fine);
+  });
+}
+$('#grBody').addEventListener('input', e => {
+  const inp = e.target.closest('input.vin'); if (!inp) return;
+  const v = N(inp.value);
+  if (inp.dataset.k === '0') { state.p.v = v; $('#pV').value = inp.value; }
+  else if (v > 0) state.p.over[inp.dataset.g] = v;
+  else delete state.p.over[inp.dataset.g];
+  typing = true; recompute(); typing = false;
+});
+$('#grBody').addEventListener('change', () => setTimeout(recompute, 0));
+
+function renderClients() {
+  const rows = state.rows.map((r, i) => ({ r, i })).filter(x => !x.r.done && N(x.r.q) > 0);
+  $('#cliBody').innerHTML = rows.length ? rows.map(({ r, i }) => {
+    const f = calc.finish[i];
+    return '<tr data-pick="' + r.id + '" tabindex="0" class="' + (String(r.id) === String(state.p.target) ? 'sel' : '') + '"><td>' + esc(r.cliente) + '</td><td class="dim">' + fmt(N(r.l1)) + '×' + fmt(N(r.lf)) + '</td><td class="num">' + fmt(N(r.q)) + '</td><td class="fine">' + (f === null ? '—' : clockHtml(f)) + '</td></tr>';
+  }).join('') : '<tr><td colspan="4" class="dim">Nessun formato da produrre.</td></tr>';
+}
+
+function renderSegs() {
+  $('#segList').innerHTML = calc.segs.length ? calc.segs.map((s, k) => {
+    const m = calc.R[s.main];
+    const chips = s.lanes.map(l => '<span class="chip' + (l.main ? ' main' : '') + '">' + fmt(l.w) + ' · ' + esc(l.f >= 0 ? calc.R[l.f].name + ' ' + fmtFormato(calc.R[l.f]) : '?') + (l.tag ? ' <span class="dim">(' + l.tag + ')</span>' : '') + '</span>').join('');
+    const chg = k > 0 ? '<li class="chg">cambio formato · ' + fmt(state.p.cambio) + ' min</li>' : '';
+    return chg + '<li class="seg"><div class="top"><span class="n">' + s.n + '</span><span class="t">' + clockStr(s.t0) + ' → ' + clockStr(s.t1) + '</span><span class="d">' + hm(s.dur) + ' · tavola ' + fmt(s.width) + '</span></div>' +
+      '<div class="chips">' + chips + '</div></li>';
+  }).join('') : '<li class="empty">Nessuna combinazione.</li>';
+}
+
+function renderWarns() {
+  const w = calc.warns;
+  $('#avvisiCalc').innerHTML = w.length ? '<div class="warn"><ul>' + w.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul></div>' : '';
+}
+
+// ---- tabella dati modificabili
+function renderEdit() {
+  $('#editBody').innerHTML = state.rows.map((r, i) =>
+    '<tr data-i="' + i + '"><td><input type="checkbox" data-f="done" aria-label="Già prodotto"' + (r.done ? ' checked' : '') + '></td>' +
+    '<td><input class="c-cli" type="text" data-f="cliente" value="' + esc(r.cliente) + '" aria-label="Cliente"></td>' +
+    '<td><input class="c-n" type="text" inputmode="decimal" data-f="g" value="' + esc(numIn(r.g)) + '" aria-label="Grammatura"></td>' +
+    '<td><input class="c-n" type="text" inputmode="decimal" data-f="l1" value="' + esc(numIn(r.l1)) + '" aria-label="Primo lato"></td>' +
+    '<td><input class="c-n" type="text" inputmode="decimal" data-f="lf" value="' + esc(numIn(r.lf)) + '" aria-label="Lato fibra"></td>' +
+    '<td><input class="c-q" type="text" inputmode="decimal" data-f="q" value="' + esc(numIn(r.q)) + '" aria-label="Quintali"></td>' +
+    '<td><input class="c-l" type="text" data-f="lanes" value="' + esc(r.lanes) + '" aria-label="Legame di macchina"></td>' +
+    '<td class="num dim" data-tav>' + tav(r) + '</td>' +
+    '<td><button class="x" type="button" data-del aria-label="Elimina riga">×</button></td></tr>').join('');
+}
+const tav = r => { const s = parseLanes(r.lanes).reduce((a, b) => a + b, 0); return s ? fmt(s) : ''; };
+
+$('#editBody').addEventListener('input', e => {
+  const tr = e.target.closest('tr'); if (!tr) return;
+  const r = state.rows[+tr.dataset.i], f = e.target.dataset.f; if (!r || !f) return;
+  r[f] = f === 'done' ? e.target.checked : e.target.value;
+  if (f === 'lanes') tr.querySelector('[data-tav]').textContent = tav(r);
+  recompute();
+});
+$('#editBody').addEventListener('click', e => {
+  if (!e.target.matches('[data-del]')) return;
+  const tr = e.target.closest('tr'); state.rows.splice(+tr.dataset.i, 1); renderEdit(); recompute();
+});
+$('#addRow').onclick = () => { state.rows.push({ id: nid++, cliente: '', g: numIn(state.p.g), l1: '', lf: '', q: '', lanes: '', done: false }); renderEdit(); recompute(); };
+let clearArmed = false;
+$('#clearAll').onclick = e => {
+  if (!clearArmed) { clearArmed = true; e.target.textContent = 'Conferma: svuota tutto'; setTimeout(() => { clearArmed = false; e.target.textContent = 'Svuota foglio'; }, 4000); return; }
+  clearArmed = false; e.target.textContent = 'Svuota foglio'; state.rows = []; renderEdit(); recompute();
+};
+
+// ---- parametri
+const bind = (id, fn) => $(id).addEventListener('input', () => { fn(); recompute(); });
+bind('#pV', () => { state.p.v = N($('#pV').value); });
+bind('#pVmax', () => { state.p.vmax = N($('#pVmax').value); });
+bind('#pGlim', () => { state.p.glim = N($('#pGlim').value); });
+bind('#pCambio', () => { state.p.cambio = N($('#pCambio').value); });
+bind('#pStart', () => { const v = $('#pStart').value.split(':'); if (v.length === 2) state.startMin = (+v[0]) * 60 + (+v[1]); });
+$('#pTarget').addEventListener('change', () => { state.p.target = $('#pTarget').value; recompute(); });
+$('#cliBody').addEventListener('click', e => {
+  const tr = e.target.closest('tr[data-pick]'); if (!tr) return;
+  state.p.target = String(state.p.target) === tr.dataset.pick ? 'all' : tr.dataset.pick; recompute(); scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+// ---- foto (Gemini legge il foglio)
+const GEMINI_MODEL = 'gemini-2.5-flash'; // cambia qui se vuoi un altro modello Gemini
+const GKEY_LS = 'cartiera.geminiKey';
+let ctl = null;
+const setStato = t => { $('#fotoStato').textContent = t; };
+const getKey = () => { try { return localStorage.getItem(GKEY_LS) || ''; } catch (e) { return ''; } };
+const copyFor = c => ({
+  no_key: 'Manca la chiave Gemini. Incollala qui sotto e premi “Salva chiave”.',
+  bad_key: 'Chiave Gemini non valida o senza permessi. Controllala e salvala di nuovo.',
+  not_granted: 'Lettura foto non consentita. Inserisci i dati a mano nella tabella.',
+  rate_limited: 'Troppe richieste ravvicinate. Riprova tra qualche minuto.',
+  image_rejected: 'Foto non valida o troppo grande. Prova con un\'altra foto.',
+  invalid_json: 'Non sono riuscito a leggere il foglio. Riprova con una foto più nitida e dritta.',
+  refused: 'La foto non è stata letta. Prova con un\'altra.',
+  empty_completion: 'Nessun dato letto. Riprova con una foto più nitida.',
+  network: 'Nessuna connessione o servizio non raggiungibile. Riprova.'
+}[c] || 'Lettura interrotta. Riprova.');
+const gErr = code => { const e = new Error(code); e.code = code; return e; };
+
+// riduce la foto (max 2000 px) per inviarla più leggera
+function fileToInline(file) {
+  return new Promise((res, rej) => {
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = () => {
+      const k = Math.min(1, 2000 / Math.max(img.width, img.height));
+      const c = document.createElement('canvas');
+      c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      res({ mime_type: 'image/jpeg', data: c.toDataURL('image/jpeg', 0.9).split(',')[1] });
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); rej(gErr('image_rejected')); };
+    img.src = url;
+  });
+}
+
+const gemini = {
+  async json(prompt, { images, signal } = {}) {
+    const key = getKey();
+    if (!key) throw gErr('no_key');
+    const parts = [{ text: prompt }];
+    if (images) parts.push({ inline_data: await fileToInline(images) });
+    let r;
+    try {
+      r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + GEMINI_MODEL + ':generateContent', {
+        method: 'POST', signal,
+        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+        body: JSON.stringify({ contents: [{ parts }], generationConfig: { responseMimeType: 'application/json', temperature: 0 } })
+      });
+    } catch (e) {
+      if (e && e.name === 'AbortError') throw gErr('cancelled');
+      throw gErr('network');
+    }
+    if (r.status === 401 || r.status === 403) throw gErr('bad_key');
+    if (r.status === 429) throw gErr('rate_limited');
+    if (r.status === 400) {
+      let m = ''; try { m = (await r.json()).error.message || ''; } catch (e) { }
+      throw gErr(/api key/i.test(m) ? 'bad_key' : 'image_rejected');
+    }
+    if (!r.ok) throw gErr('network');
+    const j = await r.json();
+    if (j.promptFeedback && j.promptFeedback.blockReason) throw gErr('refused');
+    const txt = (((j.candidates || [])[0] || {}).content || {}).parts;
+    const t = (txt || []).map(p => p.text || '').join('').replace(/```json|```/g, '').trim();
+    if (!t) throw gErr('empty_completion');
+    try { return JSON.parse(t); } catch (e) { throw gErr('invalid_json'); }
+  }
+};
+
+function initFoto() {
+  $('#gKey').value = getKey() ? '••••••••••••' : '';
+  $('#fotoBtn').setAttribute('aria-disabled', 'false'); $('#fotoBtn').style.opacity = '';
+  $('#foto').accept = 'image/*';
+  textOk = true; syncIncolla();
+  setStato(getKey()
+    ? 'Scatta o scegli la foto: legge clienti, formati, quintali e abbinamenti. Serve internet solo per questo passaggio, poi controlla i dati.'
+    : copyFor('no_key'));
+}
+$('#gKeySave').onclick = () => {
+  const v = $('#gKey').value.trim();
+  if (!v || /^•+$/.test(v)) { setStato('Incolla prima la chiave Gemini.'); return; }
+  try { localStorage.setItem(GKEY_LS, v); } catch (e) { setStato('Impossibile salvare la chiave su questo dispositivo.'); return; }
+  initFoto(); setStato('Chiave salvata. Ora puoi leggere una foto o i dati incollati.');
+};
+$('#gKeyDel').onclick = () => { try { localStorage.removeItem(GKEY_LS); } catch (e) { } $('#gKey').value = ''; initFoto(); };
+$('#fotoBtn').addEventListener('click', e => { if (!getKey()) { e.preventDefault(); setStato(copyFor('no_key')); $('#gKey').focus(); } });
+
+const PROMPT = `Questa è la foto di un foglio "Cartone da produrre" di una cartiera: una tabella con una riga per ogni cliente e formato. Leggi tutte le righe dall'alto in basso e rispondi solo con un oggetto JSON in questo formato:
+{"totale_ql": 1614, "righe": [{"cliente": "GIUSE", "peso_foglio": 1159, "grammatura": 900, "lato1": 141.5, "lato_fibra": 91.0, "q": 58, "legame": [141.5, 77.0], "fatto": true}]}
+Regole:
+- cliente: il nome come scritto.
+- peso_foglio: colonna "Peso x foglio" in grammi. grammatura: colonna "Peso al m²".
+- lato1 e lato_fibra: colonna "Formato del cartone in cm" (1° lato x lato fibra).
+- q: colonna "Quantità da produrre", sottocolonna "ordinata". Sono quintali.
+- legame: i numeri della sezione "Legame di macchina" sulla stessa riga, da sinistra a destra, senza le celle vuote. Usa [] se la riga non ha numeri. Il blocco a destra può sembrare spostato di mezza riga rispetto ai nomi: assegna ogni gruppo di numeri al cliente più vicino e controlla che la somma coincida con "Macchina a metri" (esempio: 141,5 + 77,0 = 218,5).
+- fatto: true se la riga è barrata o segnata a mano con una X o un tratto nella colonna "prodotta", altrimenti false.
+- Numeri con la virgola decimale vanno scritti con il punto. totale_ql è il numero accanto a "TOT.QL.", oppure null.
+- Se un valore non si legge, usa null. Non aggiungere altro testo.`;
+
+$('#foto').addEventListener('change', async e => {
+  const file = e.target.files && e.target.files[0]; e.target.value = '';
+  if (!file) return;
+  const url = URL.createObjectURL(file);
+  $('#thumbImg').src = url; $('#thumb').hidden = false;
+  ctl = new AbortController();
+  $('#stopBtn').hidden = false; $('#fotoBtn').style.pointerEvents = 'none'; $('#avvisiFoto').innerHTML = '';
+  setStato('Leggo la foto… può richiedere fino a un minuto.');
+  try {
+    const d = await gemini.json(PROMPT, { images: file, signal: ctl.signal });
+    applicaFoto(d);
+  } catch (err) {
+    if (err && err.code !== 'cancelled') { setStato(copyFor(err.code)); } else setStato('Lettura fermata.');
+  } finally {
+    $('#stopBtn').hidden = true; $('#fotoBtn').style.pointerEvents = ''; ctl = null;
+  }
+});
+// ---- dati incollati (testo copiato dal file)
+let textOk = false;
+function syncIncolla() { $('#incollaBtn').disabled = !(textOk && !ctl && $('#incolla').value.trim().length > 20); }
+$('#incolla').addEventListener('input', syncIncolla);
+$('#incollaClear').onclick = () => { $('#incolla').value = ''; syncIncolla(); };
+$('#incollaPaste').onclick = async () => {
+  try { const t = await navigator.clipboard.readText(); if (t) { $('#incolla').value = t; syncIncolla(); } else setStato('Appunti vuoti.'); }
+  catch (e) { $('#incolla').focus(); setStato('Incolla non permesso: tieni premuto nella casella e scegli “Incolla”.'); }
+};
+const PROMPT_TXT = `Questo è il testo copiato da un file "Cartone da produrre" di una cartiera (da Excel, PDF, mail o testo semplice): una tabella con una riga per ogni cliente e formato. Le colonne possono essere separate da tabulazioni, spazi o righe diverse, e alcune celle possono mancare. Ricostruisci la struttura e rispondi solo con un oggetto JSON in questo formato:
+{"totale_ql": 1614, "righe": [{"cliente": "GIUSE", "peso_foglio": 1159, "grammatura": 900, "lato1": 141.5, "lato_fibra": 91.0, "q": 58, "legame": [141.5, 77.0], "fatto": true}]}
+Regole:
+- cliente: il nome come scritto.
+- peso_foglio: "Peso x foglio" in grammi. grammatura: "Peso al m²".
+- lato1 e lato_fibra: "Formato del cartone in cm" (1° lato x lato fibra).
+- q: "Quantità da produrre", valore "ordinata", in quintali.
+- legame: i numeri di "Legame di macchina" della stessa riga, da sinistra a destra, senza le celle vuote. Usa [] se la riga non ne ha. Controlla che la somma coincida con "Macchina a metri" se presente (esempio: 141,5 + 77,0 = 218,5).
+- fatto: true se il testo indica la riga come già prodotta (barrata, X, "prodotta", "fatto"), altrimenti false.
+- Numeri con la virgola decimale vanno scritti con il punto. totale_ql è il numero accanto a "TOT.QL.", oppure null.
+- Se un valore non c'è, usa null. Mantieni l'ordine delle righe. Non inventare righe. Non aggiungere altro testo.
+
+TESTO:
+`;
+$('#incollaBtn').onclick = async () => {
+  const txt = $('#incolla').value.trim().slice(0, 20000);
+  if (!txt) return;
+  ctl = new AbortController(); syncIncolla();
+  $('#stopBtn').hidden = false; $('#avvisiFoto').innerHTML = '';
+  setStato('Leggo i dati incollati…');
+  try {
+    const d = await gemini.json(PROMPT_TXT + txt, { signal: ctl.signal });
+    applicaFoto(d, true);
+  } catch (err) {
+    if (err && err.code !== 'cancelled') setStato(copyFor(err.code).replace('foto', 'testo')); else setStato('Lettura fermata.');
+  } finally { $('#stopBtn').hidden = true; ctl = null; syncIncolla(); }
+};
+$('#stopBtn').onclick = () => { if (ctl) ctl.abort(); };
+$('#thumb').onclick = () => $('#thumb').classList.toggle('open');
+
+function applicaFoto(d, daTesto) {
+  const righe = Array.isArray(d && d.righe) ? d.righe : [];
+  const rows = righe.map(x => ({
+    id: nid++, cliente: String(x.cliente == null ? '' : x.cliente).slice(0, 40),
+    g: numIn(x.grammatura), l1: numIn(x.lato1), lf: numIn(x.lato_fibra), q: numIn(x.q),
+    lanes: (Array.isArray(x.legame) ? x.legame : []).map(numIn).join(' '), done: !!x.fatto
+  })).filter(r => r.cliente || N(r.q) > 0);
+  if (!rows.length) { setStato(daTesto ? 'Nessuna riga letta. Controlla di aver copiato tutto il foglio.' : 'Nessuna riga letta. Riprova con una foto più nitida.'); return; }
+  state.rows = rows;
+  state.p.over = {}; state.p.target = 'all';
+  $('#esempioNota').hidden = true;
+  const avv = [];
+  const somma = rows.reduce((a, r) => a + N(r.q), 0), tot = N(d.totale_ql);
+  if (tot > 0 && Math.abs(somma - tot) > 0.5) avv.push('La somma dei quintali letti (' + fmt(somma) + ') è diversa dal totale del foglio (' + fmt(tot) + '). Controlla le quantità.');
+  const mancanti = rows.filter(r => !N(r.l1) || !N(r.q)).length;
+  if (mancanti) avv.push(mancanti + ' righe hanno 1° lato o quintali mancanti.');
+  $('#avvisiFoto').innerHTML = avv.length ? '<div class="warn"><ul>' + avv.map(a => '<li>' + esc(a) + '</li>').join('') + '</ul></div>' : '';
+  setStato(rows.length + ' righe lette. Controlla la tabella “Dati del foglio”: confronta la colonna Tavola con “Macchina a metri” e spunta le righe già prodotte.');
+  renderEdit(); recompute();
+}
+
+// ---- riepilogo, salvataggio e storico
+function riepilogo() {
+  const tgt = state.p.target;
+  const ti = tgt === 'all' ? -1 : state.rows.findIndex(r => String(r.id) === String(tgt));
+  const L = ['Produzione Cartiera Marchigiana – by Dario Padovan', 'Inizio ' + clockStr(0) + ' · cambio ' + fmt(state.p.cambio) + ' min',
+    'Velocità: ' + calc.groups.map(g => fmt(g.g) + ' g a ' + fmt(g.v, 0) + ' m/min').join(', '),
+    'Fine foglio: ' + clockStr(calc.total) + ' (' + hm(calc.total) + ', ' + calc.cambi + ' cambi)'];
+  if (ti >= 0 && calc.finish[ti] !== null) L.push(calc.R[ti].name + ' ' + fmtFormato(calc.R[ti]) + ' finisce: ' + clockStr(calc.finish[ti]));
+  L.push('');
+  calc.R.forEach(r => { if (!r.done && calc.finish[r.i] !== null) L.push(r.name + ' ' + fmtFormato(r) + ' · ' + fmt(r.q) + ' q → ' + clockStr(calc.finish[r.i])); });
+  return L.join('\n');
+}
+$('#copyBtn').onclick = async () => {
+  const txt = riepilogo(), ta = $('#copiaTxt');
+  try { await navigator.clipboard.writeText(txt); $('#saveStato').textContent = 'Riepilogo copiato.'; ta.hidden = true; }
+  catch (e) { ta.hidden = false; ta.value = txt; ta.focus(); ta.select(); $('#saveStato').textContent = 'Copia non permessa: tieni premuto sul testo per copiarlo.'; }
+};
+
+const store = { mode: 'local', col: null, list: [] };
+const LS = 'cartiera.storico';
+function lsRead() { try { return JSON.parse(localStorage.getItem(LS) || '[]'); } catch (e) { return []; } }
+function lsWrite(a) { try { localStorage.setItem(LS, JSON.stringify(a)); return true; } catch (e) { return false; } }
+
+async function initStore() {
+  try {
+    const db = await window.claude?.use('db'), user = await window.claude?.use('user');
+    const uid = user ? await user.id() : null;
+    if (db && uid) {
+      store.col = db.collection('data/users/' + uid); store.mode = 'db';
+      store.col.where('kind', '==', 'produzione').orderBy('ts', 'desc').limit(30).onSnapshot(
+        s => { store.list = s.docs.map(d => ({ id: d.id, ...d.data() })); renderStorico(); },
+        () => { store.mode = 'local'; store.list = lsRead(); renderStorico(); });
+      return;
+    }
+  } catch (e) { /* si usa la memoria del browser */ }
+  store.mode = 'local'; store.list = lsRead(); renderStorico();
+}
+
+$('#saveBtn').onclick = async () => {
+  if (!calc.segs.length) { $('#saveStato').textContent = 'Niente da salvare: il calcolo è vuoto.'; return; }
+  const ts = Date.now();
+  const doc = {
+    kind: 'produzione', ts, nome: $('#nome').value.trim().slice(0, 60),
+    rows: state.rows.map(r => ({ cliente: r.cliente, g: r.g, l1: r.l1, lf: r.lf, q: r.q, lanes: r.lanes, done: !!r.done })),
+    p: { v: state.p.v, vmax: state.p.vmax, glim: state.p.glim, over: state.p.over, cambio: state.p.cambio }, startMin: state.startMin,
+    riep: { fine: clockStr(calc.total), durata: hm(calc.total), cambi: calc.cambi, q: Math.round(calc.R.filter(r => !r.done).reduce((a, r) => a + r.q, 0)) }
+  };
+  try {
+    if (store.mode === 'db') await store.col.doc('prod-' + ts).set(doc);
+    else { doc.id = 'prod-' + ts; const a = lsRead(); a.unshift(doc); if (!lsWrite(a.slice(0, 30))) throw new Error('ls'); store.list = a.slice(0, 30); renderStorico(); }
+    $('#saveStato').textContent = 'Produzione salvata nello storico.';
+  } catch (e) { $('#saveStato').textContent = 'Salvataggio non riuscito. Usa “Copia riepilogo” per tenere i dati.'; }
+};
+
+function renderStorico() {
+  const el = $('#storico');
+  if (!store.list.length) { el.innerHTML = '<p class="empty">Nessuna produzione salvata. Salva un calcolo per ritrovarlo qui.</p>'; return; }
+  el.innerHTML = store.list.map(h => {
+    const when = new Date(h.ts).toLocaleString('it-IT', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+    const rp = h.riep || {};
+    return '<div class="hist"><div class="tt"><b>' + esc(h.nome || ('Produzione del ' + when)) + '</b><span>' + esc(when) + ' · fine ' + esc(rp.fine || '') + ' · ' + esc(rp.durata || '') + ' · ' + esc(rp.q || '') + ' q</span></div>' +
+      '<button class="btn small" type="button" data-open="' + esc(h.id) + '">Apri</button>' +
+      '<button class="btn small" type="button" data-rm="' + esc(h.id) + '">Elimina</button></div>';
+  }).join('');
+}
+$('#storico').addEventListener('click', async e => {
+  const o = e.target.closest('[data-open]'), d = e.target.closest('[data-rm]');
+  if (o) {
+    const h = store.list.find(x => x.id === o.dataset.open); if (!h) return;
+    state.rows = (h.rows || []).map(r => ({ id: nid++, ...r }));
+    const hp = h.p || {};
+    state.p.v = N(hp.v); state.p.vmax = N(hp.vmax) || 67; state.p.glim = N(hp.glim) || 750; state.p.over = hp.over || {};
+    state.p.cambio = N(hp.cambio); state.p.target = 'all';
+    state.startMin = h.startMin || 0;
+    $('#pV').value = numIn(state.p.v); $('#pVmax').value = numIn(state.p.vmax); $('#pGlim').value = numIn(state.p.glim); $('#pCambio').value = numIn(state.p.cambio);
+    $('#pStart').value = pad(Math.floor(state.startMin / 60)) + ':' + pad(state.startMin % 60);
+    $('#esempioNota').hidden = true; renderEdit(); recompute(); scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  if (d) {
+    if (d.dataset.armed !== '1') { d.dataset.armed = '1'; d.textContent = 'Conferma'; setTimeout(() => { d.dataset.armed = ''; d.textContent = 'Elimina'; }, 3500); return; }
+    try {
+      if (store.mode === 'db') await store.col.doc(d.dataset.rm).delete();
+      else { const a = lsRead().filter(x => x.id !== d.dataset.rm); lsWrite(a); store.list = a; renderStorico(); }
+    } catch (err) { $('#saveStato').textContent = 'Eliminazione non riuscita.'; }
+  }
+});
+
+state.p.v = N($('#pV').value); state.p.vmax = N($('#pVmax').value); state.p.glim = N($('#pGlim').value); state.p.cambio = N($('#pCambio').value);
+renderEdit(); recompute(); renderStorico();
+initFoto(); initStore();
+</script>
+
+</body></html>
